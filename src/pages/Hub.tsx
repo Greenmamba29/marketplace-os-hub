@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Github, Zap, Database, TrendingUp, BarChart3, Globe, Code, Layers, FileCode } from 'lucide-react';
 import { marketplaces } from '../data/marketplaces';
 import { MarketplaceCard } from '../components/MarketplaceCard';
 import { RevenueChart } from '../components/RevenueChart';
 import { LiveTicker } from '../components/LiveTicker';
+import { MarketplaceGlobe } from '../components/MarketplaceGlobe';
 
 const AnimatedCounter = ({ end, suffix = '', duration = 2 }: { end: number; suffix?: string; duration?: number }) => {
   const [count, setCount] = useState(0);
@@ -51,7 +52,12 @@ const PortfolioSection = ({ title, tier, items }: { title: string; tier: number;
   </div>
 );
 
+
 export const Hub: React.FC = () => {
+  const directoryRef = useRef<HTMLElement | null>(null);
+  const scrollToDirectory = () => {
+    directoryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   const tier1 = marketplaces.filter(m => m.tier === 1);
   const tier2 = marketplaces.filter(m => m.tier === 2);
   const tier3 = marketplaces.filter(m => m.tier === 3);
@@ -110,6 +116,8 @@ export const Hub: React.FC = () => {
               </p>
             </motion.div>
 
+            <MarketplaceGlobe onDirectoryClick={scrollToDirectory} />
+
             {/* Stats Row */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto py-12 border-y border-surface-200/50">
               <div className="text-center">
@@ -158,7 +166,7 @@ export const Hub: React.FC = () => {
         </section>
 
         {/* Portfolio Grid */}
-        <section className="px-6 mb-32">
+        <section ref={directoryRef} className="px-6 mb-32">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-display font-black text-white mb-4">THE PORTFOLIO</h2>

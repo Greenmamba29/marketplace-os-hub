@@ -1,6 +1,6 @@
 import React from 'react';
 import { marketplaces } from '../data/marketplaces';
-import { TrendingUp, ArrowRight } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 
 export const LiveTicker: React.FC = () => {
   // Triple the list for a truly seamless infinite scroll
