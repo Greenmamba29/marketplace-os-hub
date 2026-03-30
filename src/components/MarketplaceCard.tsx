@@ -13,6 +13,10 @@ interface MarketplaceCardProps {
 
 export const MarketplaceCard: React.FC<MarketplaceCardProps> = ({ marketplace }) => {
   const Icon = iconMap[marketplace.iconName] || Package;
+  const isLocalHost = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  const storeHref = isLocalHost
+    ? `http://localhost:${marketplace.port}`
+    : marketplace.storeUrl;
 
   return (
     <motion.div 
@@ -70,7 +74,7 @@ export const MarketplaceCard: React.FC<MarketplaceCardProps> = ({ marketplace })
         </div>
 
         <a
-          href={`http://localhost:${marketplace.port}`}
+          href={storeHref}
           target="_blank"
           rel="noopener noreferrer"
           className="w-full py-2.5 bg-surface-100 hover:bg-surface-200 text-white text-sm font-medium rounded-xl border border-surface-200 transition-all flex items-center justify-center gap-2 group/btn"
